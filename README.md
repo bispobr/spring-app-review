@@ -1,20 +1,21 @@
 # Spring App Review
 
-API REST desenvolvida com Java e Spring Boot para revisão e prática de conceitos fundamentais do desenvolvimento de aplicações web com Spring.
+API REST didática desenvolvida com Java 17 e Spring Boot 3.4.2 para praticar conceitos fundamentais de desenvolvimento web, validação de entradas, documentação OpenAPI e monitoramento com Spring Boot Actuator.
 
-O projeto utiliza validação de dados, documentação OpenAPI e Spring Boot Actuator, além de disponibilizar endpoints simples para cadastro e consulta de usuários.
+A aplicação demonstra operações de saudação. **Não implementa cadastro, consulta ou persistência de usuários.**
 
 ## Funcionalidades
 
-- Cadastro de usuário
-- Consulta de usuário
-- Validação dos dados de entrada
-- Documentação da API com Swagger/OpenAPI
-- Monitoramento da aplicação com Spring Boot Actuator
+- Endpoint GET que retorna uma saudação fixa.
+- Endpoint POST que recebe nome e e-mail, valida os campos e retorna uma saudação com o nome informado.
+- Validação de entrada com Bean Validation.
+- Tratamento centralizado de erros.
+- Documentação interativa com Swagger/OpenAPI.
+- Endpoint de saúde com Spring Boot Actuator.
 
 ## Tecnologias
 
-- Java 17+
+- Java 17
 - Spring Boot 3.4.2
 - Spring Web
 - Spring Validation
@@ -25,8 +26,8 @@ O projeto utiliza validação de dados, documentação OpenAPI e Spring Boot Act
 
 ## Requisitos
 
-- Java 17+
-- Maven
+- JDK 17 ou superior
+- Maven (ou Maven Wrapper incluído no repositório)
 - Docker (opcional)
 
 ## Executando o projeto
@@ -38,21 +39,55 @@ git clone https://github.com/bispobr/spring-app-review.git
 cd spring-app-review
 ```
 
-Execute a aplicação com Maven:
+Execute com Maven:
 
 ```bash
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
 
-A API estará disponível em:
+No Windows, utilize `mvnw.cmd spring-boot:run`. Também é possível utilizar uma instalação local do Maven com `mvn spring-boot:run`.
+
+A API estará disponível em `http://localhost:8080`.
+
+## Endpoints
+
+### GET /hello-word
+
+Retorna uma saudação fixa:
+
+```bash
+curl http://localhost:8080/hello-word
+```
+
+Resposta HTTP 200:
 
 ```text
-http://localhost:8080
+Hello! Usuario
 ```
+
+### POST /hello-word
+
+Recebe um nome e um e-mail. Ambos são obrigatórios; o nome não pode estar em branco e o e-mail deve possuir formato válido.
+
+```bash
+curl -X POST http://localhost:8080/hello-word \
+  -H "Content-Type: application/json" \
+  -d '{"nome":"Ana","email":"ana@example.com"}'
+```
+
+Resposta HTTP 200:
+
+```text
+Hello! Ana
+```
+
+O campo `email` existe para demonstrar validação de entrada. Ele não é utilizado na mensagem de saudação, não é armazenado e não existe persistência de usuários nesta aplicação.
+
+Entradas que não atendam às validações retornam HTTP 400. Corpos JSON malformados também retornam HTTP 400. Erros inesperados são tratados com HTTP 500 e uma mensagem genérica.
 
 ## Swagger / OpenAPI
 
-Com a aplicação em execução, a documentação interativa da API pode ser acessada em:
+Com a aplicação em execução, acesse a documentação interativa:
 
 ```text
 http://localhost:8080/swagger-ui/index.html
@@ -60,86 +95,42 @@ http://localhost:8080/swagger-ui/index.html
 
 ## Actuator
 
-Endpoint de saúde da aplicação:
+O endpoint de saúde disponibilizado pela configuração padrão do projeto é:
 
 ```text
 http://localhost:8080/actuator/health
 ```
 
-## API Endpoints
-
-### Consultar usuário
-
-```http
-GET /hello-word
-```
-
-Retorna as informações do usuário conforme a implementação da aplicação.
-
-### Cadastrar usuário
-
-```http
-POST /hello-word
-Content-Type: application/json
-```
-
-Exemplo de requisição:
-
-```json
-{
-  "nome": "Nome do usuário",
-  "email": "usuario@example.com"
-}
-```
-
-| Campo | Tipo | Descrição |
-|---|---|---|
-| `nome` | `String` | Nome do usuário. |
-| `email` | `String` | E-mail do usuário. |
-
-Os campos estão sujeitos às regras de validação definidas pela aplicação.
+Detalhes internos de saúde não são exibidos na resposta.
 
 ## Docker
 
 Gere o pacote da aplicação:
 
 ```bash
-mvn clean package
+./mvnw clean package
 ```
 
-Gere a imagem Docker:
+Gere a imagem:
 
 ```bash
-docker build -t revisao .
+docker build -t spring-app-review .
 ```
 
 Execute o container:
 
 ```bash
-docker run -p 8080:8080 revisao
+docker run --rm -p 8080:8080 spring-app-review
 ```
 
 ## Testes
 
-Execute os testes automatizados com:
+Execute os testes automatizados:
 
 ```bash
-mvn test
+./mvnw test
 ```
 
-## Fluxo simplificado
+## Objetivo didático
 
-```text
-Cliente
-   │
-   ▼
-API REST
-   │
-   ├── POST /hello-word ──► Cadastro
-   │
-   └── GET /hello-word ───► Consulta
-```
-
-## Status
-
-Projeto de estudo desenvolvido para revisar conceitos fundamentais de desenvolvimento de APIs REST com Spring Boot, incluindo validação, documentação OpenAPI e monitoramento com Actuator.
+Este repositório é um exercício de revisão de conceitos do Spring Boot. Os endpoints demonstram requisições HTTP, validação de DTOs, respostas de saudação, tratamento de erros, documentação OpenAPI e monitoramento básico. Não representa um sistema de gerenciamento de usuários.

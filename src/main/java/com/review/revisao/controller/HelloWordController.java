@@ -18,22 +18,21 @@ public class HelloWordController {
     private HelloWordService helloWordService;
 
     @GetMapping
-    @Operation(description = "EndPoint responsável por retorna o nome usuário")
-    @ApiResponse (responseCode = "200", description = "Solicitação Retornado com Sucesso")
-    @ApiResponse(responseCode = "400",description = "Erro de requisição")
-    @ApiResponse(responseCode = "500",description = "Erro Interno")
-    public String helloWord(){
-        log.info("Solicitação helloword recebida");
+    @Operation(description = "Retorna uma saudação fixa.")
+    @ApiResponse(responseCode = "200", description = "Saudação retornada com sucesso.")
+    @ApiResponse(responseCode = "500", description = "Erro interno.")
+    public String helloWord() {
+        log.info("Solicitação de saudação GET recebida");
         return helloWordService.HelloWord("Usuario");
     }
 
     @PostMapping
-    @Operation(description = "EndPoint responsável por retorna o nome de usuário passado por parâmetro ")
-    @ApiResponse (responseCode = "200", description = "Solicitação Retornado com Sucesso")
-    @ApiResponse(responseCode = "400",description = "Erro de requisição")
-    @ApiResponse(responseCode = "500",description = "Erro Interno")
-    public String helloWordPost(@Valid @RequestBody UserRequestDto body){
-        log.info("solicitação helloWordPost recebida nome: " + body.nome());
+    @Operation(description = "Valida os dados recebidos e retorna uma saudação com o nome informado. O e-mail é utilizado somente para validação.")
+    @ApiResponse(responseCode = "200", description = "Saudação retornada com sucesso.")
+    @ApiResponse(responseCode = "400", description = "Dados de entrada inválidos.")
+    @ApiResponse(responseCode = "500", description = "Erro interno.")
+    public String helloWordPost(@Valid @RequestBody UserRequestDto body) {
+        log.info("Solicitação de saudação POST recebida");
         return helloWordService.HelloWord(body.nome());
     }
 }
