@@ -8,6 +8,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -15,6 +17,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -22,7 +25,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@ExtendWith(MockitoExtension.class)
+@ExtendWith({MockitoExtension.class, OutputCaptureExtension.class})
 class HelloWordControllerTest {
 
     @Mock
@@ -109,8 +112,8 @@ class HelloWordControllerTest {
     }
 
     @Test
-    @DisplayName("Retorna 500 sem expor detalhes quando ocorre erro inesperado")
-    void deveRetornar500QuandoOcorreErroInesperado() throws Exception {
+    @DisplayName("Retorna 500 sem expor detalhes e registra erro inesperado")
+    void deveRetornar500ERegistrarErroQuandoOcorreErroInesperado(CapturedOutput output) throws Exception {
         UserRequestDto body = new UserRequestDto("Ana", "ana@example.com");
         when(helloWordService.HelloWord("Ana")).thenThrow(new IllegalStateException("detalhe interno"));
 
@@ -119,6 +122,10 @@ class HelloWordControllerTest {
                         .content(objectMapper.writeValueAsString(body)))
                 .andExpect(status().isInternalServerError())
                 .andExpect(content().string("Erro inesperado"));
+
+        assertThat(output)
+                .contains("Erro inesperado ao processar requisição")
+                .contains("IllegalStateException: detalhe interno");
 
         verify(helloWordService, times(1)).HelloWord("Ana");
     }
