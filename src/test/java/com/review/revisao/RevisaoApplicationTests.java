@@ -55,7 +55,9 @@ class RevisaoApplicationTests {
                 .andExpect(jsonPath("$.email").exists());
 
         assertThat(output)
-                .doesNotContain("rejected value [ ]")
+                .doesNotContain("rejected value")
+                .doesNotContain("rejectedValue")
+                .doesNotContain("rejected_value")
                 .doesNotContain(emailRejeitado);
     }
 }
