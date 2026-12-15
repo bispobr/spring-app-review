@@ -1,5 +1,6 @@
 package com.review.revisao.infra;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -11,6 +12,7 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+@Slf4j
 @RestControllerAdvice
 public class ControleDeExcecao {
 
@@ -42,6 +44,7 @@ public class ControleDeExcecao {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<String> errosGenericos(Exception ex) {
+        log.error("Erro inesperado ao processar requisição", ex);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body("Erro inesperado");
     }
