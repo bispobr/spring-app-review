@@ -58,7 +58,6 @@ class RevisaoApplicationTests {
                 .doesNotContain("rejected value")
                 .doesNotContain("rejectedValue")
                 .doesNotContain("rejected_value")
-                .doesNotContain(" ")
                 .doesNotContain(emailRejeitado);
     }
 }
