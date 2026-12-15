@@ -38,7 +38,8 @@ class RevisaoApplicationTests {
 
     @Test
     void valoresRejeitadosNaoSaoRegistradosNosLogs(CapturedOutput output) throws Exception {
-        String emailRejeitado = "EMAIL_PRIVADO_TESTE_92831@example.invalid";
+        // Valor deliberadamente inválido para acionar também a validação @Email.
+        String emailRejeitado = "EMAIL_PRIVADO_TESTE_92831";
         String requestBody = """
                 {
                   "nome": "%s",
