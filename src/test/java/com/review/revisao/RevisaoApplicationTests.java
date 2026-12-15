@@ -38,7 +38,6 @@ class RevisaoApplicationTests {
 
     @Test
     void valoresRejeitadosNaoSaoRegistradosNosLogs(CapturedOutput output) throws Exception {
-        String nomeRejeitado = "NOME_PRIVADO_TESTE_92831";
         String emailRejeitado = "EMAIL_PRIVADO_TESTE_92831@example.invalid";
         String requestBody = """
                 {
@@ -55,7 +54,7 @@ class RevisaoApplicationTests {
                 .andExpect(jsonPath("$.email").exists());
 
         assertThat(output)
-                .doesNotContain(nomeRejeitado)
+                .doesNotContain("rejected value [ ]")
                 .doesNotContain(emailRejeitado);
     }
 }
